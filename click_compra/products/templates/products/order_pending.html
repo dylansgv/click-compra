@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Pago Pendiente - Click&Compra{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-lg" style="border: 3px solid #ffc107; border-radius: 12px;">
+                <div class="card-body text-center p-5">
+                    <div style="font-size: 4rem; color: #ffc107; margin-bottom: 20px;">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                    
+                    <h1 style="color: #5C4033; font-weight: bold; margin-bottom: 10px;">
+                        ⏳ Pago Pendiente de Confirmación
+                    </h1>
+                    
+                    <p style="color: #8B7355; font-size: 1.1em; margin-bottom: 20px;">
+                        Tu pago está siendo procesado por Mercado Pago.
+                    </p>
+                    
+                    <div class="alert alert-warning" role="alert">
+                        <h5 style="margin-bottom: 15px;">🔄 Estado Actual:</h5>
+                        <p>Estamos esperando confirmación del pago. Esto puede tomar unos minutos.</p>
+                    </div>
+                    
+                    <div class="card mb-3" style="background-color: #FAF7F2; border: 1px solid #E5D4B8;">
+                        <div class="card-body">
+                            <h6 style="color: #5C4033; margin-bottom: 10px;">📊 Información de Orden:</h6>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>ID de Orden:</span>
+                                <strong>#{{ order.id }}</strong>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Total:</span>
+                                <strong>${{ order.total_price }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info" role="alert" style="background-color: #F5E6D3; border-color: #8B7355; color: #5C4033;">
+                        <strong>📧 Próximos Pasos:</strong>
+                        <ul class="text-start" style="margin-bottom: 0; margin-top: 10px;">
+                            <li>Recibirás un email de confirmación cuando se complete el pago</li>
+                            <li>Los vendedores serán notificados automáticamente</li>
+                            <li>Se te contactará para coordinar el envío</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="{% url 'conversations_list' %}" class="btn btn-cta flex-grow-1">
+                            <i class="bi bi-chat-dots"></i> Ver Conversaciones
+                        </a>
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary flex-grow-1">
+                            <i class="bi bi-house"></i> Ir al Inicio
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-cta {
+        background-color: #8B7355;
+        color: #FFFBF7;
+        border: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .btn-cta:hover {
+        background-color: #6B5344;
+        color: #FFFBF7;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .btn-outline-secondary {
+        color: #8B7355;
+        border-color: #8B7355;
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: #8B7355;
+        border-color: #8B7355;
+        color: #FFFBF7;
+    }
+</style>
+{% endblock %}

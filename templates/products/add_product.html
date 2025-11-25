@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row">
+    <div class="col-lg-10 offset-lg-1">
+      <h1 class="mb-4" style="color:#594A3C;">Agregar Producto</h1>
+
+      <div class="panel shadow-sm">
+        <div class="panel-body">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Categoría y Nombre -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                {{ form.categoria.label_tag }}
+                {{ form.categoria }}
+              </div>
+              <div class="col-md-6">
+                {{ form.nombre.label_tag }}
+                {{ form.nombre }}
+              </div>
+            </div>
+
+            <!-- Descripción -->
+            <div class="mb-4">
+              {{ form.descripcion.label_tag }}
+              {{ form.descripcion }}
+            </div>
+
+            <!-- Precio y Stock -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                {{ form.precio.label_tag }}
+                {{ form.precio }}
+              </div>
+              <div class="col-md-6">
+                {{ form.stock.label_tag }}
+                {{ form.stock }}
+              </div>
+            </div>
+
+            <!-- Foto -->
+            <div class="mb-4">
+              {{ form.foto.label_tag }}
+              {{ form.foto }}
+              <small class="form-text text-muted d-block mt-1">Sube una foto del producto (JPG, PNG, máx 5MB)</small>
+            </div>
+
+            <!-- Botones -->
+            <div class="d-flex gap-3 pt-3 border-top">
+              <button type="submit" class="btn btn-cta">
+                <i class="bi bi-check-circle"></i> Guardar Producto
+              </button>
+              <a href="{% url 'seller_dashboard' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Cancelar
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .form-label {
+    font-weight: 600;
+    color: #594A3C;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-control, select, textarea, input[type="file"] {
+    border-radius: 8px;
+    border: 2px solid #E5D4B8;
+    padding: 0.6rem 0.85rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus, select:focus, textarea:focus, input[type="file"]:focus {
+    border-color: #FF6B6B;
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 107, 0.15);
+  }
+
+  textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .panel-body {
+    padding: 2rem;
+  }
+
+  .border-top {
+    border-top: 1px solid #E5D4B8;
+  }
+</style>
+{% endblock %}

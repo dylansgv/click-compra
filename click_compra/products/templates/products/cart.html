@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Mi Carrito - Click&Compra{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-custom">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}" class="url-chip">Inicio</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><span class="url-chip">Mi Carrito</span></li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <h2 class="mb-4">Tu Carrito de Compras</h2>
+            <div class="panel">
+                <div class="panel-body">
+            {% if cart.items.all %}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio Unitario</th>
+                                <th>Cantidad</th>
+                                <th>Subtotal</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in cart.items.all %}
+                                <tr class="align-middle">
+                                    <td>
+                                        <a href="{% url 'product_detail' item.product.id %}" class="text-decoration-none">
+                                            {{ item.product.nombre }}
+                                        </a>
+                                        <br>
+                                        <small class="text-muted">Vendedor: {{ item.product.vendedor.get_full_name }}</small>
+                                    </td>
+                                    <td>${{ item.product.precio }}</td>
+                                    <td>
+                                        <input type="number" class="form-control form-control-sm" 
+                                               value="{{ item.quantity }}" min="1" max="100" style="width: 80px;">
+                                    </td>
+                                    <td><strong>${{ item.get_subtotal }}</strong></td>
+                                    <td>
+                                        <form method="post" action="{% url 'remove_from_cart' item.id %}" class="d-inline">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-sm btn-danger">
+                                                <i class="bi bi-trash"></i> Eliminar
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-left"></i> Continuar
+                    </a>
+                    <a href="{% url 'checkout' %}" class="btn btn-cta btn-lg">
+                        Tu Compra <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            {% else %}
+                <div class="alert alert-info" role="alert">
+                    <h5>Tu carrito está vacío</h5>
+                    <p>Aún no has agregado productos a tu carrito. 
+                        <a href="{% url 'home' %}">Continúa comprando</a>
+                    </p>
+                </div>
+            {% endif %}
+            </div>
+            </div>
+        </div>
+
+        {% if cart.items.all %}
+            <div class="col-lg-4">
+                    <div class="panel shadow-sm" style="border: 1px solid #E5D4B8;">
+                        <div class="panel-body" style="background-color: #FAF7F2;">
+                            <h5 class="panel-title">Resumen de Compra</h5>
+                            <hr>
+                        
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal:</span>
+                                <span>${{ cart.get_total }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Cantidad de Items:</span>
+                                <span>{{ cart.get_item_count }}</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between" style="font-size: 1.2em; font-weight: bold;">
+                                <span>Total:</span>
+                                <span>${{ cart.get_total }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class="panel mt-3 shadow-sm" style="border: 1px solid #E5D4B8;">
+                    <div class="panel-body" style="background-color: #FAF7F2;">
+                        <h6 class="panel-title">Información Importante</h6>
+                        <ul class="list-unstyled small">
+                            <li><i class="bi bi-check-circle" style="color: #8B7355;"></i> Envío a acordar con cada vendedor</li>
+                            <li><i class="bi bi-check-circle" style="color: #8B7355;"></i> Pago seguro con Mercado Pago</li>
+                            <li><i class="bi bi-check-circle" style="color: #8B7355;"></i> Garantía de comprador</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .table {
+        background-color: #FFFBF7;
+    }
+
+    .table thead {
+        background-color: #E5D4B8 !important;
+    }
+
+    .table th {
+        color: #5C4033;
+        font-weight: 600;
+        border-color: #D4C4B0;
+    }
+
+    .table td {
+        border-color: #E5D4B8;
+        vertical-align: middle;
+    }
+
+    .btn-cta {
+        background-color: #8B7355;
+        color: #FFFBF7;
+        border: none;
+        font-weight: 500;
+    }
+
+    .btn-cta:hover {
+        background-color: #6B5344;
+        color: #FFFBF7;
+    }
+
+    .card {
+        border-radius: 8px;
+    }
+</style>
+{% endblock %}

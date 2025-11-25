@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card auth-card">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Iniciar Sesión</h2>
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    <strong>Error:</strong> Por favor verifica tu nombre de usuario y contraseña.
+                </div>
+                {% endif %}
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label">Usuario</label>
+                        <input type="text" name="username" class="form-control {% if form.username.errors %}is-invalid{% endif %}" 
+                               id="id_username" required>
+                        {% if form.username.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.username.errors|join:", " }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_password" class="form-label">Contraseña</label>
+                        <input type="password" name="password" class="form-control {% if form.password.errors %}is-invalid{% endif %}" 
+                               id="id_password" required>
+                        {% if form.password.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.password.errors|join:", " }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% if next %}
+                        <input type="hidden" name="next" value="{{ next }}">
+                    {% endif %}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                    </div>
+                </form>
+                
+                    <!-- Social login buttons -->
+                    <div class="text-center mt-3">
+                       <!-- <p class="mb-2">O inicia sesión con</p>
+                        <div class="d-grid gap-2">
+                            <a href="/accounts/google/login/?process=login" class="btn btn-danger">Iniciar sesión con Google</a>
+                            <a href="/accounts/github/login/" class="btn btn-dark">Iniciar sesión con GitHub</a>
+                        </div>
+                         Sin JS: el href redirige directo al formulario OAuth -->
+                    </div>
+                <div class="text-center mt-4">
+                    <p>¿No tienes una cuenta?</p>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'register_buyer' %}" class="btn btn-outline-primary">Registrarse como Comprador</a>
+                        <a href="{% url 'register_seller' %}" class="btn btn-outline-primary">Registrarse como Vendedor</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

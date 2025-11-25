@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card auth-card">
+            <div class="card-body">
+                <h3 class="card-title">Mis conversaciones</h3>
+                <form method="get" class="mb-3 d-flex">
+                    <input type="search" name="q" class="form-control me-2" placeholder="Buscar por producto..." value="{{ q|default:'' }}">
+                    <button class="btn btn-outline-primary">Buscar</button>
+                </form>
+                <ul class="list-group list-group-flush">
+                    {% for conv in conversations %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <a href="{% url 'conversation_detail' conv.id %}" class="url-chip">{{ conv.product.nombre }}</a>
+                                <div class="text-muted small mt-2">Con: {% if user == conv.buyer %}{{ conv.seller.username }}{% else %}{{ conv.buyer.username }}{% endif %}</div>
+                            </div>
+                            <div>
+                                <a href="{% url 'conversation_detail' conv.id %}" class="btn btn-cta">Abrir</a>
+                            </div>
+                        </li>
+                    {% empty %}
+                        <li class="list-group-item">No tenés conversaciones.</li>
+                    {% endfor %}
+                </ul>
+                {% if paginator.num_pages > 1 %}
+                <nav class="mt-3">
+                    <ul class="pagination">
+                        {% if conversations.has_previous %}
+                        <li class="page-item"><a class="page-link" href="?page={{ conversations.previous_page_number }}{% if q %}&q={{ q }}{% endif %}">Anterior</a></li>
+                        {% endif %}
+                        <li class="page-item disabled"><span class="page-link">Página {{ conversations.number }} de {{ paginator.num_pages }}</span></li>
+                        {% if conversations.has_next %}
+                        <li class="page-item"><a class="page-link" href="?page={{ conversations.next_page_number }}{% if q %}&q={{ q }}{% endif %}">Siguiente</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

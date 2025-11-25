@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load socialaccount %}
+
+{% block title %}Conectar con GitHub - Click&Compra{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <!-- GitHub Logo -->
+                    <div class="text-center mb-4">
+                        <i class="fab fa-github" style="font-size: 80px; color: #333;"></i>
+                    </div>
+
+                    <h2 class="card-title text-center mb-2" style="color: #2C5282; font-weight: 700;">
+                        🔗 Conectar con GitHub
+                    </h2>
+
+                    <p class="text-center text-muted mb-4">
+                        Inicia sesión de forma rápida y segura con tu cuenta de GitHub
+                    </p>
+
+                    <!-- Info Box -->
+                    <div class="alert alert-dark border-0" style="background-color: #f6f8fa;">
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-info-circle me-3" style="color: #24292e; margin-top: 2px;"></i>
+                            <div>
+                                <strong>¿Qué pasará?</strong>
+                                <ul class="mb-0 mt-2 small">
+                                    <li>Serás redirigido a GitHub para autorizar</li>
+                                    <li>Tu email se compartirá de forma segura</li>
+                                    <li>Se creará automáticamente tu cuenta en Click&Compra</li>
+                                    <li>No compartiremos tu contraseña</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Info -->
+                    <div class="d-flex align-items-center justify-content-center text-muted small mb-4">
+                        <i class="fas fa-lock me-2" style="color: #4CAF50;"></i>
+                        <span>Protegido por OAuth 2.0 de GitHub</span>
+                    </div>
+
+                    <!-- Main Button -->
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'github_start' %}" class="btn btn-dark btn-lg">
+                            <i class="fab fa-github me-2"></i>
+                            <strong>Conectar con tu cuenta de GitHub</strong>
+                        </a>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="my-4">
+                        <div style="display: flex; align-items: center;">
+                            <div style="flex: 1; border-bottom: 1px solid #ddd;"></div>
+                            <div style="padding: 0 10px; color: #999;">O</div>
+                            <div style="flex: 1; border-bottom: 1px solid #ddd;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Alternative Options -->
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'login' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>
+                            Volver al login
+                        </a>
+                    </div>
+
+                    <!-- Footer -->
+                    <p class="text-center text-muted small mt-4 mb-0">
+                        Al conectar, aceptas nuestros <a href="#" class="text-decoration-none">términos de servicio</a> y <a href="#" class="text-decoration-none">política de privacidad</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="text-center mt-4">
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <div class="text-muted small">
+                        <i class="fas fa-check-circle" style="color: #4CAF50;"></i> Seguro
+                    </div>
+                    <div class="text-muted small">
+                        <i class="fas fa-check-circle" style="color: #4CAF50;"></i> Rápido
+                    </div>
+                    <div class="text-muted small">
+                        <i class="fas fa-check-circle" style="color: #4CAF50;"></i> Confiable
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-dark {
+        background-color: #24292e;
+        border-color: #24292e;
+        transition: all 0.3s ease;
+    }
+
+    .btn-dark:hover {
+        background-color: #1a1f26;
+        border-color: #1a1f26;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(36, 41, 46, 0.3);
+    }
+
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .alert-dark {
+        border-radius: 8px;
+    }
+
+    .alert-dark ul li {
+        margin-bottom: 0.5rem;
+    }
+</style>
+{% endblock %}

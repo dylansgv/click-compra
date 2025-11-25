@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            {% if product.foto %}
+            <img src="{{ product.foto.url }}" class="card-img-top" alt="{{ product.nombre }}">
+            {% endif %}
+            <div class="card-body">
+                                <nav aria-label="breadcrumb" class="breadcrumb-custom">
+                                    <ol class="breadcrumb">
+                                        <li class="breadcrumb-item"><a href="{% url 'home' %}" class="url-chip">Inicio</a></li>
+                                        <li class="breadcrumb-item"><a href="{% url 'home' %}?category={{ product.categoria.id }}" class="url-chip">{{ product.categoria.nombre }}</a></li>
+                                        <li class="breadcrumb-item active" aria-current="page">{{ product.nombre }}</li>
+                                    </ol>
+                                </nav>
+                                <h2 class="card-title">{{ product.nombre }}</h2>
+                                <p class="text-muted">Categoría: {{ product.categoria.nombre }}</p>
+                <p>{{ product.descripcion|linebreaksbr }}</p>
+                <p class="price-tag">Precio: ${{ product.precio }}</p>
+                <hr>
+                <h5>Vendedor</h5>
+                <p>{{ product.vendedor.username }} - {{ product.vendedor.email }}</p>
+
+                {% if user.is_authenticated %}
+                    {% if user != product.vendedor %}
+                        {% if user.role == 'buyer' %}
+                            <div class="d-flex gap-2">
+                                <form method="post" action="{% url 'add_to_cart' product.id %}" class="flex-grow-1">
+                                    {% csrf_token %}
+                                    <div class="input-group">
+                                        <input type="number" name="quantity" class="form-control" value="1" min="1" max="100">
+                                        <button type="submit" class="btn btn-cta">
+                                            <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                            <a href="{% url 'start_conversation' product.id %}" class="btn btn-outline-secondary mt-2 w-100">
+                                <i class="bi bi-chat-dots"></i> Contactar vendedor
+                            </a>
+                        {% else %}
+                            <a href="{% url 'start_conversation' product.id %}" class="btn btn-cta">
+                                <i class="bi bi-chat-dots"></i> Contactar vendedor
+                            </a>
+                        {% endif %}
+                    {% else %}
+                        <a href="{% url 'seller_dashboard' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-speedometer2"></i> Ir al Panel de Vendedor
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'login' %}?next={% url 'product_detail' product.id %}" class="btn btn-cta">
+                        <i class="bi bi-box-arrow-in-right"></i> Inicia Sesión para Comprar
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

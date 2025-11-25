@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row">
+    <div class="col-lg-10 offset-lg-1">
+      <h1 class="mb-4" style="color:#594A3C;">Editar Perfil Público</h1>
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- SECCIÓN 1: Información Básica -->
+        <div class="panel shadow-sm mb-4">
+          <div class="panel-body">
+            <h5 class="panel-title mb-3">📋 Información Básica</h5>
+            <div class="row g-3">
+              <div class="col-md-6">
+                {{ form.empresa_o_nombre.label_tag }}
+                {{ form.empresa_o_nombre }}
+              </div>
+              <div class="col-md-6">
+                {{ form.localidad.label_tag }}
+                {{ form.localidad }}
+              </div>
+              <div class="col-md-6">
+                {{ form.telefono.label_tag }}
+                {{ form.telefono }}
+              </div>
+              <div class="col-md-6">
+                {{ form.alias_mercado_pago.label_tag }}
+                {{ form.alias_mercado_pago }}
+                <small class="form-text text-muted d-block mt-1">Tu alias de Mercado Pago para recibir pagos</small>
+              </div>
+              <div class="col-md-6">
+                {{ form.direccion.label_tag }}
+                {{ form.direccion }}
+              </div>
+              <div class="col-12">
+                {{ form.descripcion.label_tag }}
+                {{ form.descripcion }}
+                <small class="form-text text-muted d-block mt-1">Máx. 500 caracteres</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 2: Redes Sociales -->
+        <div class="panel shadow-sm mb-4">
+          <div class="panel-body">
+            <h5 class="panel-title mb-3">📱 Tus Redes Sociales <span style="font-weight:400;color:#8B7355;">(Opcional)</span></h5>
+            <div class="row g-3">
+              <div class="col-md-6">
+                {{ form.instagram.label_tag }}
+                {{ form.instagram }}
+                <small class="form-text text-muted d-block mt-1">Tu usuario sin @ (ej: tuusuario)</small>
+              </div>
+              <div class="col-md-6">
+                {{ form.facebook.label_tag }}
+                {{ form.facebook }}
+                <small class="form-text text-muted d-block mt-1">Tu usuario o enlace de Facebook</small>
+              </div>
+              <div class="col-md-6">
+                {{ form.twitter.label_tag }}
+                {{ form.twitter }}
+                <small class="form-text text-muted d-block mt-1">Tu usuario sin @ (ej: tuusuario)</small>
+              </div>
+              <div class="col-md-6">
+                {{ form.tiktok.label_tag }}
+                {{ form.tiktok }}
+                <small class="form-text text-muted d-block mt-1">Tu usuario sin @ (ej: tuusuario)</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 3: Imágenes -->
+        <div class="panel shadow-sm mb-4">
+          <div class="panel-body">
+            <h5 class="panel-title mb-3">🖼️ Imágenes de Perfil</h5>
+            <div class="row g-3">
+              <div class="col-md-6">
+                {{ form.foto_perfil.label_tag }}
+                {{ form.foto_perfil }}
+                <small class="form-text text-muted d-block mt-1">Foto de perfil (opcional, máx 5MB)</small>
+              </div>
+              <div class="col-md-6">
+                {{ form.banner.label_tag }}
+                {{ form.banner }}
+                <small class="form-text text-muted d-block mt-1">Banner o encabezado (opcional, máx 5MB)</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTONES -->
+        <div class="panel shadow-sm" style="background:#F5E6D3;">
+          <div class="panel-body">
+            <div class="d-flex gap-3 justify-content-between align-items-center">
+              <div>
+                <button type="submit" class="btn btn-cta">
+                  <i class="bi bi-check-circle"></i> Guardar cambios
+                </button>
+                <a href="{% url 'seller_profile' seller_id=request.user.id %}" class="btn btn-outline-secondary ms-2">
+                  <i class="bi bi-arrow-left"></i> Cancelar
+                </a>
+              </div>
+              <small class="text-muted">Los cambios se guardarán inmediatamente</small>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  .form-label {
+    font-weight: 600;
+    color: #594A3C;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-control, input[type="file"] {
+    border-radius: 8px;
+    border: 2px solid #E5D4B8;
+    padding: 0.6rem 0.85rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus, input[type="file"]:focus {
+    border-color: #FF6B6B;
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 107, 0.15);
+  }
+
+  textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .panel-title {
+    font-size: 1.1rem;
+    color: #594A3C;
+    margin-bottom: 1rem;
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row">
+    <div class="col-lg-10 offset-lg-1">
+      
+      <!-- Banner -->
+      {% if profile.banner %}
+      <div class="mb-4">
+        <img src="{{ profile.banner.url }}" alt="Banner" class="img-fluid rounded" style="max-height:250px;object-fit:cover;width:100%;">
+      </div>
+      {% endif %}
+
+      <!-- Panel Principal del Perfil -->
+      <div class="panel shadow-sm mb-4">
+        <div class="panel-body">
+          
+          <!-- Logo/Marca del Vendedor (Grande) -->
+          {% if profile.foto %}
+          <div class="mb-4 text-center">
+            <img src="{{ profile.foto.url }}" alt="{{ profile.empresa_o_nombre }}" class="img-fluid rounded" style="max-width:100%;max-height:300px;object-fit:contain;width:100%;">
+          </div>
+          {% endif %}
+
+          <!-- Información Principal del Vendedor -->
+          <div class="mb-4 text-center">
+            <h2 style="margin:0;color:#594A3C;">{{ profile.empresa_o_nombre }}</h2>
+            <p class="text-muted" style="margin:0.25rem 0 1rem 0;">@{{ seller.username }}</p>
+            <p style="color:#8B7355;margin:0;">
+              <i class="bi bi-telephone"></i> {{ profile.telefono|default:'—' }}
+            </p>
+            <p style="color:#8B7355;margin:0.25rem 0;">
+              <i class="bi bi-envelope"></i> {{ seller.email }}
+            </p>
+          </div>
+
+          <hr style="margin:1.5rem 0;">
+
+          <!-- Descripción -->
+          <div class="mb-4">
+            <h5 style="color:#594A3C;font-weight:700;margin-bottom:0.75rem;">📝 Descripción</h5>
+            <p style="line-height:1.6;color:#5C4033;">
+              {{ profile.descripcion|default:'Este vendedor aún no ha añadido una descripción.' }}
+            </p>
+          </div>
+
+          <!-- Redes Sociales -->
+          {% if profile.instagram or profile.facebook or profile.twitter or profile.tiktok %}
+          <div class="mb-4">
+            <h5 style="color:#594A3C;font-weight:700;margin-bottom:0.75rem;">📱 Sígueme en Redes</h5>
+            <div class="d-flex gap-3 justify-content-center" style="flex-wrap:wrap;">
+              {% if profile.instagram %}
+              <a href="https://instagram.com/{{ profile.instagram }}" target="_blank" class="url-chip" title="Instagram">
+                <i class="bi bi-instagram"></i> Instagram
+              </a>
+              {% endif %}
+              {% if profile.facebook %}
+              <a href="https://facebook.com/{{ profile.facebook }}" target="_blank" class="url-chip" title="Facebook">
+                <i class="bi bi-facebook"></i> Facebook
+              </a>
+              {% endif %}
+              {% if profile.twitter %}
+              <a href="https://twitter.com/{{ profile.twitter }}" target="_blank" class="url-chip" title="Twitter">
+                <i class="bi bi-twitter"></i> Twitter
+              </a>
+              {% endif %}
+              {% if profile.tiktok %}
+              <a href="https://tiktok.com/@{{ profile.tiktok }}" target="_blank" class="url-chip" title="TikTok">
+                <i class="bi bi-tiktok"></i> TikTok
+              </a>
+              {% endif %}
+            </div>
+          </div>
+          {% endif %}
+
+          <hr style="margin:1.5rem 0;">
+
+          <!-- Botones -->
+          <div class="d-flex gap-2 justify-content-center">
+            {% if request.user.is_authenticated and request.user.id == seller.id %}
+              <a href="{% url 'seller_profile_edit' %}" class="btn btn-cta">
+                <i class="bi bi-pencil-square"></i> Editar perfil
+              </a>
+            {% endif %}
+            <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+              <i class="bi bi-arrow-left"></i> Volver
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .url-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, var(--cream-secondary), var(--cream-primary));
+    color: var(--brown-dark);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    border: 1px solid var(--cream-dark);
+    transition: all 0.3s ease;
+  }
+
+  .url-chip:hover {
+    background: linear-gradient(135deg, var(--coral), var(--orange));
+    color: white;
+    border-color: transparent;
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+</style>
+{% endblock %}

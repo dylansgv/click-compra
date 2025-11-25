@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load account socialaccount %}
+
+{% block content %}
+    <h2>{% trans "Iniciar sesión" %}</h2>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="post" action="">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">{% trans "Iniciar sesión" %}</button>
+    </form>
+
+    <hr>
+    <h3>{% trans "O inicia sesión con:" %}</h3>
+    {% providers_media_js %}
+    <ul>
+        {% for provider in socialaccount_providers %}
+            <li><a href="{% provider_login_url provider.id process='login' %}">{{ provider.name }}</a></li>
+        {% endfor %}
+    </ul>
+{% endblock %}

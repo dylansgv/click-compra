@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+{% load i18n %}
+
+{% block title %}{% trans "Sign in" %}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4" style="color: #2C5282; font-weight: 700;">
+                        {% trans "Sign In" %}
+                    </h2>
+
+                    <!-- Google Button -->
+                    <div class="d-grid gap-2 mb-3">
+                        <a href="{% provider_login_url 'google' %}" class="btn btn-danger btn-lg">
+                            <i class="fab fa-google me-2"></i>
+                            <strong>{% trans "Sign in with Google" %}</strong>
+                        </a>
+                    </div>
+
+                    <!-- GitHub Button -->
+                    <div class="d-grid gap-2 mb-3">
+                        <a href="{% provider_login_url 'github' %}" class="btn btn-dark btn-lg">
+                            <i class="fab fa-github me-2"></i>
+                            <strong>{% trans "Sign in with GitHub" %}</strong>
+                        </a>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="my-4">
+                        <div style="display: flex; align-items: center;">
+                            <div style="flex: 1; border-bottom: 1px solid #ddd;"></div>
+                            <div style="padding: 0 10px; color: #999;">{% trans "Or" %}</div>
+                            <div style="flex: 1; border-bottom: 1px solid #ddd;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Traditional Login -->
+                    <form method="post" class="mt-4">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="id_login" class="form-label">{% trans "Email or Username" %}</label>
+                            <input type="text" name="login" id="id_login" class="form-control" placeholder="{% trans 'Enter email or username' %}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_password" class="form-label">{% trans "Password" %}</label>
+                            <input type="password" name="password" id="id_password" class="form-control" placeholder="{% trans 'Enter password' %}" required>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">{% trans "Sign In" %}</button>
+                        </div>
+                    </form>
+
+                    <!-- Links -->
+                    <div class="text-center mt-4">
+                        <p class="mb-2">
+                            <a href="{% url 'account_reset_password' %}" class="text-decoration-none">{% trans "Forgot Password?" %}</a>
+                        </p>
+                        <p>
+                            {% trans "Don't have an account?" %}
+                            <a href="{% url 'register' %}" class="text-decoration-none">{% trans "Sign up here" %}</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

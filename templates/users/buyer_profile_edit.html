@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2">
+      <h1 class="mb-4" style="color:#594A3C;">Mi Perfil</h1>
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Panel de Información Personal -->
+        <div class="panel shadow-sm mb-4">
+          <div class="panel-body">
+            <h5 class="panel-title mb-3">👤 Información Personal</h5>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Nombre de usuario</label>
+                <input type="text" class="form-control" value="{{ user.username }}" disabled>
+                <small class="form-text text-muted mt-1">Tu nombre de usuario no puede cambiar</small>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" value="{{ user.email }}" disabled>
+                <small class="form-text text-muted mt-1">Tu email registrado</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel de Foto de Perfil -->
+        <div class="panel shadow-sm mb-4">
+          <div class="panel-body">
+            <h5 class="panel-title mb-3">📸 Foto de Perfil</h5>
+            <div class="row g-3">
+              <div class="col-12">
+                {% if user.foto_perfil %}
+                  <div class="mb-3">
+                    <p class="text-muted mb-2">Tu foto actual:</p>
+                    <img src="{{ user.foto_perfil.url }}" alt="Foto de perfil" class="img-thumbnail rounded" style="max-width:200px; max-height:200px; object-fit:cover;">
+                  </div>
+                {% else %}
+                  <div class="mb-3 p-3" style="background:#FFECEB;border-radius:8px;text-align:center;">
+                    <i class="bi bi-person-circle" style="font-size:3rem;color:#FF6B6B;"></i>
+                    <p class="text-muted mt-2">Sin foto de perfil</p>
+                  </div>
+                {% endif %}
+              </div>
+              <div class="col-12">
+                {{ form.foto_perfil.label_tag }}
+                {{ form.foto_perfil }}
+                <small class="form-text text-muted d-block mt-1">
+                  Sube una nueva foto (JPG, PNG, máx 5MB). Se mostrará en tu perfil y en la navbar.
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="panel shadow-sm" style="background:#F5E6D3;">
+          <div class="panel-body">
+            <div class="d-flex gap-3 justify-content-between align-items-center">
+              <div>
+                <button type="submit" class="btn btn-cta">
+                  <i class="bi bi-check-circle"></i> Guardar cambios
+                </button>
+                <a href="{% url 'home' %}" class="btn btn-outline-secondary ms-2">
+                  <i class="bi bi-arrow-left"></i> Volver
+                </a>
+              </div>
+              <small class="text-muted">Los cambios se guardarán inmediatamente</small>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  .form-label {
+    font-weight: 600;
+    color: #594A3C;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-control, input[type="file"] {
+    border-radius: 8px;
+    border: 2px solid #E5D4B8;
+    padding: 0.6rem 0.85rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus, input[type="file"]:focus {
+    border-color: #FF6B6B;
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 107, 0.15);
+  }
+
+  .panel-title {
+    font-size: 1.1rem;
+    color: #594A3C;
+    margin-bottom: 1rem;
+  }
+
+  .img-thumbnail {
+    border: 2px solid #E5D4B8;
+  }
+</style>
+{% endblock %}

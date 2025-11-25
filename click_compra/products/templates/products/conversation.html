@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card auth-card">
+            <div class="card-body">
+                <h3 class="card-title">Conversación sobre: {{ conversation.product.nombre }}</h3>
+                                <nav aria-label="breadcrumb" class="breadcrumb-custom">
+                                    <ol class="breadcrumb">
+                                        <li class="breadcrumb-item"><a href="{% url 'home' %}" class="url-chip">Inicio</a></li>
+                                        <li class="breadcrumb-item"><a href="{% url 'product_detail' conversation.product.id %}" class="url-chip">{{ conversation.product.nombre }}</a></li>
+                                        <li class="breadcrumb-item active" aria-current="page">Conversación</li>
+                                    </ol>
+                                </nav>
+                                <p class="text-muted">Vendedor: {{ conversation.seller.username }} — Comprador: {{ conversation.buyer.username }}</p>
+
+                <div class="mt-4 mb-3" id="messages-container">
+                    {% for msg in chat_messages %}
+                        <div class="mb-2 message-item">
+                            <strong>{{ msg.sender.username }}</strong>
+                            <small class="text-muted"> — {{ msg.created_at }}</small>
+                            <div class="p-2 mt-1" style="background:#fff; border-radius:8px;">{{ msg.text|linebreaksbr }}</div>
+                        </div>
+                    {% empty %}
+                        <p>No hay mensajes aún. Sé el primero en escribir.</p>
+                    {% endfor %}
+                </div>
+
+                <form method="post" id="message-form">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="d-grid">
+                        <button class="btn btn-primary" type="submit">Enviar</button>
+                    </div>
+                </form>
+
+                <script>
+                    (function(){
+                        const convId = '{{ conversation.id }}';
+                        const userName = '{{ request.user.username }}';
+                        const wsScheme = window.location.protocol === 'https:' ? 'wss' : 'ws';
+                        const socket = new WebSocket(wsScheme + '://' + window.location.host + '/ws/conversations/' + convId + '/');
+
+                        socket.onmessage = function(e) {
+                            const data = JSON.parse(e.data);
+                            const container = document.getElementById('messages-container');
+                            const div = document.createElement('div');
+                            div.className = 'mb-2 message-item';
+                            div.innerHTML = '<strong>' + data.sender + '</strong> <small class="text-muted"> — ' + data.created_at + '</small>' +
+                                            '<div class="p-2 mt-1" style="background:#fff; border-radius:8px;">' + data.text + '</div>';
+                            container.appendChild(div);
+                            // scroll into view
+                            window.scrollTo(0, document.body.scrollHeight);
+                        };
+
+                        socket.onopen = function() { console.log('WS opened'); };
+                        socket.onclose = function() { console.log('WS closed'); };
+
+                        // AJAX fallback on form submit
+                        const form = document.getElementById('message-form');
+                        form.addEventListener('submit', function(ev){
+                            ev.preventDefault();
+                            const text = form.querySelector('textarea[name="text"]').value;
+                            if(!text) return;
+                            // send via websocket
+                            if(socket.readyState === WebSocket.OPEN){
+                                socket.send(JSON.stringify({text: text}));
+                                form.querySelector('textarea[name="text"]').value = '';
+                            } else {
+                                // fallback: normal POST
+                                form.submit();
+                            }
+                        });
+                    })();
+                </script>
+
+                <div class="mt-3">
+                    <a href="{% url 'conversations_list' %}" class="url-chip">← Volver a mis conversaciones</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

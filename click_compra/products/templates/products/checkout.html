@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - Click&Compra{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-custom">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}" class="url-chip">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'view_cart' %}" class="url-chip">Carrito</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><span class="url-chip">Tu Compra</span></li>
+        </ol>
+    </nav>
+
+    <h2 class="mb-4">Resumen de tu Compra</h2>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="panel shadow-sm mb-4" style="border: 1px solid #E5D4B8;">
+                <div class="panel-body" style="background-color: #FAF7F2;">
+                    <h5 class="panel-title" style="color: #5C4033;">Productos en tu Carrito</h5>
+                    <hr>
+                    
+                    {% for item in cart.items.all %}
+                        <div class="mb-3 pb-3" style="border-bottom: 1px solid #E5D4B8;">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <strong>{{ item.product.nombre }}</strong>
+                                    <br>
+                                    <small class="text-muted">Vendedor: {{ item.product.vendedor.get_full_name }}</small>
+                                </div>
+                                <div class="col-md-2 text-end">
+                                    <small>x{{ item.quantity }}</small>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <strong>${{ item.get_subtotal }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="panel shadow-sm" style="border: 1px solid #E5D4B8;">
+                <div class="panel-body" style="background-color: #FAF7F2;">
+                    <h5 class="panel-title" style="color: #5C4033;">Información de Envío</h5>
+                    <hr>
+                    <p class="text-muted">
+                        <i class="bi bi-info-circle"></i> 
+                        Deberás coordinar directamente con cada vendedor los detalles del envío después de confirmar el pago.
+                    </p>
+                    <div class="alert alert-warning" role="alert">
+                        <strong>Importante:</strong> Los vendedores te contactarán por mensaje privado para acordar los detalles de envío.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="panel shadow-sm mb-4" style="border: 2px solid #8B7355;">
+                <div class="panel-body" style="background-color: #F5E6D3;">
+                    <h5 class="panel-title" style="color: #5C4033;">Total a Pagar</h5>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal:</span>
+                        <span>${{ cart.get_total }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Envío:</span>
+                        <span class="text-muted">A coordinarse</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between" style="font-size: 1.3em; font-weight: bold; color: #8B7355;">
+                        <span>Total:</span>
+                        <span>${{ cart.get_total }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel shadow-sm" style="border: 1px solid #E5D4B8;">
+                <div class="panel-body" style="background-color: #FAF7F2;">
+                    <h5 class="panel-title" style="color: #5C4033;">Método de Pago</h5>
+                    <hr>
+                    
+                    {% if request.user.role == 'buyer' %}
+                        <p class="text-muted mb-3">
+                            Utilizamos <strong>Mercado Pago</strong> como plataforma segura de pago.
+                        </p>
+                        
+                        <form method="post" class="mb-3">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-cta w-100 btn-lg">
+                                <i class="bi bi-credit-card"></i> Pagar con Mercado Pago
+                            </button>
+                        </form>
+                        
+                        <a href="{% url 'view_cart' %}" class="btn btn-outline-secondary w-100">
+                            <i class="bi bi-arrow-left"></i> Volver al Carrito
+                        </a>
+
+                        <div class="mt-3 p-2" style="background-color: #E5D4B8; border-radius: 5px;">
+                            <small class="text-muted">
+                                <i class="bi bi-shield-check"></i> 
+                                Tu pago está protegido por Mercado Pago. Tu información es segura.
+                            </small>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-danger">
+                            Solo los compradores pueden realizar compras.
+                        </div>
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary w-100">
+                            <i class="bi bi-arrow-left"></i> Volver al Inicio
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-cta {
+        background-color: #8B7355;
+        color: #FFFBF7;
+        border: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .btn-cta:hover {
+        background-color: #6B5344;
+        color: #FFFBF7;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .btn-outline-secondary {
+        color: #8B7355;
+        border-color: #8B7355;
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: #8B7355;
+        border-color: #8B7355;
+        color: #FFFBF7;
+    }
+
+    .card {
+        border-radius: 8px;
+    }
+
+    .breadcrumb-custom {
+        background-color: #F5E6D3;
+    }
+
+    .url-chip {
+        background-color: #E5D4B8;
+        color: #5C4033;
+        padding: 5px 10px;
+        border-radius: 15px;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .url-chip:hover {
+        background-color: #D4C4B0;
+        color: #3C2817;
+    }
+</style>
+{% endblock %}

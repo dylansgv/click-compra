@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Click&Compra{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    {% comment %} Favicon y logo SVG generado por el equipo - se usa archivo en static/img {% endcomment %}
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+    <!-- Fallback PNG/ICO (genera con tools/generate_favicons.py) -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}">
+    <link rel="shortcut icon" href="{% static 'img/favicon.ico' %}">
+    <link rel="apple-touch-icon" href="{% static 'img/logo-mark.svg' %}">
+    {% csrf_token %}
+    <meta name="csrf-token" content="{{ csrf_token }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+                <img src="{% static 'img/logo-mark.svg' %}" alt="Click&Compra" class="logo-img" width="42" height="42">
+                <span style="margin-left:10px;">Click&Compra</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Inicio</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    {% if user.is_authenticated %}
+                        {% if user.role == 'buyer' %}
+                            <li class="nav-item">
+                                <a class="nav-link position-relative" href="{% url 'view_cart' %}">
+                                    <i class="bi bi-cart"></i> Carrito
+                                    {% if request.user.cart.items.all.count > 0 %}
+                                        <span class="badge bg-danger position-absolute" style="top:0; right:0; transform:translate(50%,-50%);">{{ request.user.cart.items.all.count }}</span>
+                                    {% endif %}
+                                </a>
+                            </li>
+                        {% endif %}
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="{% url 'conversations_list' %}">
+                                Conversaciones
+                                {% if unread_count and unread_count > 0 %}
+                                    <span class="badge bg-danger position-absolute" style="top:0; right:0; transform:translate(50%,-50%);">{{ unread_count }}</span>
+                                {% endif %}
+                            </a>
+                        </li>
+                        {% if user.role == 'seller' %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'seller_dashboard' %}">Panel de Vendedor</a>
+                            </li>
+                        {% endif %}
+                        <li class="nav-item d-flex align-items-center">
+                            {% if user.foto_perfil %}
+                                <img src="{{ user.foto_perfil.url }}" alt="Avatar" class="nav-avatar rounded-circle me-2">
+                            {% else %}
+                                <i class="bi bi-person-circle me-2" style="font-size:1.4rem;color:var(--white-cream);"></i>
+                            {% endif %}
+                            <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                {% if user.first_name %}{{ user.first_name }}{% else %}{{ user.username }}{% endif %}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                                {% if user.role == 'buyer' %}
+                                    <li><a class="dropdown-item" href="{% url 'buyer_profile_edit' %}">
+                                        <i class="bi bi-pencil-square"></i> Mi Perfil
+                                    </a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                {% endif %}
+                                <li><a class="dropdown-item" href="{% url 'logout' %}">
+                                    <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                                </a></li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'login' %}">Iniciar Sesión</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="registerDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Registrarse
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="registerDropdown">
+                                <li><a class="dropdown-item" href="{% url 'register_buyer' %}">Como Comprador</a></li>
+                                <li><a class="dropdown-item" href="{% url 'register_seller' %}">Como Vendedor</a></li>
+                            </ul>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    // Helper to read cookie by name
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                // Does this cookie string begin with the name we want?
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    // Resolve CSRF token: prefer cookie, fallback to meta token
+    const CSRF_TOKEN = getCookie('csrftoken') || document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+    // Wrap fetch to automatically add X-CSRFToken header for unsafe methods
+    (function(){
+        const _fetch = window.fetch;
+        window.fetch = function(input, init) {
+            init = init || {};
+            const method = (init.method || 'GET').toUpperCase();
+            init.headers = init.headers || {};
+            if (['POST','PUT','PATCH','DELETE'].includes(method) && !init.headers['X-CSRFToken']) {
+                init.headers['X-CSRFToken'] = CSRF_TOKEN;
+            }
+            return _fetch(input, init);
+        };
+    })();
+    </script>
+</body>
+</html>

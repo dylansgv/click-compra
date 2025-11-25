@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Tu Compra - Click&Compra{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <h1 class="mb-4">Tu Compra</h1>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% if cart.items.all %}
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">Resumen de tu compra</h5>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Vendedor</th>
+                                        <th class="text-end">Cantidad</th>
+                                        <th class="text-end">Precio unitario</th>
+                                        <th class="text-end">Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in cart.items.all %}
+                                        <tr>
+                                            <td>
+                                                <a href="{% url 'product_detail' item.product.id %}" class="text-decoration-none">
+                                                    {{ item.product.nombre }}
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <small class="text-muted">{{ item.product.vendedor.username }}</small>
+                                            </td>
+                                            <td class="text-end">{{ item.quantity }}</td>
+                                            <td class="text-end">${{ item.product.precio|floatformat:0 }}</td>
+                                            <td class="text-end fw-bold">${{ item.get_total|floatformat:0 }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <hr>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <a href="{% url 'view_cart' %}" class="btn btn-outline-secondary w-100">
+                                    ← Volver al carrito
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <button type="button" class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#confirmOrderModal">
+                                    Continuar con el pago →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total -->
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col">
+                                <h5 class="mb-0">Total a pagar</h5>
+                            </div>
+                            <div class="col text-end">
+                                <h3 class="mb-0" style="color: #2C5282;">${{ cart.get_total|floatformat:0 }}</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            {% else %}
+                <div class="alert alert-info" role="alert">
+                    <h4 class="alert-heading">Tu carrito está vacío</h4>
+                    <p>No tienes productos en tu carrito. Explora nuestros productos y agrega algunos.</p>
+                    <hr>
+                    <a href="{% url 'home' %}" class="btn btn-primary">Ir a comprar →</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar: Información de seguridad -->
+        <div class="col-lg-4">
+            <div class="card bg-light mb-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">🔒 Compra segura</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle text-success"></i>
+                            Pago procesado por Mercado Pago
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle text-success"></i>
+                            Tus datos están protegidos
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle text-success"></i>
+                            Transacciones cifradas (SSL)
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success"></i>
+                            Garantía de comprador
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Métodos de pago -->
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">💳 Métodos de pago</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2">✓ Tarjetas de crédito</li>
+                        <li class="mb-2">✓ Tarjetas de débito</li>
+                        <li class="mb-2">✓ Efectivo (Pago Fácil, Rapipago)</li>
+                        <li>✓ Transferencia bancaria</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de confirmación -->
+<div class="modal fade" id="confirmOrderModal" tabindex="-1" aria-labelledby="confirmOrderLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmOrderLabel">Confirmar compra</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Estás a punto de completar tu compra por <strong>${{ cart.get_total|floatformat:0 }}</strong>.</p>
+                <p class="mb-0">Serás redirigido a Mercado Pago para completar el pago.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <form method="POST" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary">Ir a pagar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: 1px solid #e0e0e0;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .btn-primary {
+        background-color: #2C5282;
+        border-color: #2C5282;
+    }
+    
+    .btn-primary:hover {
+        background-color: #1e3a5f;
+        border-color: #1e3a5f;
+    }
+</style>
+{% endblock %}
